@@ -1,17 +1,349 @@
-header{
+
+/* =================================
+   1. OSNOVNA PODESAVANJA
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f5f5ed;
+    color: #244b35;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+h1 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #244b35;
+}
+
+p {
+    line-height: 1.6;
+}
+
+/* =================================
+   2. HEADER I NAVIGACIJA
+================================= */
+
+header {
     background-color: #244b35;
     color: white;
-    padding: 15px 40px;
+    padding: 20px 50px;
 }
-main{
+
+header h1,
+header h2 {
+    color: white;
+}
+
+header h2 {
+    margin: 0;
+    font-size: 28px;
+}
+
+.navbar {
+    background-color: #244b35;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: bold;
+    color: white;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #b5d5a7;
+}
+
+.logout {
+    background-color: white;
+    color: #244b35;
+    text-decoration: none;
+    padding: 11px 22px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.logout:hover {
+    background-color: #dcebd5;
+}
+
+/* =================================
+   3. GLAVNI SADRZAJ
+================================= */
+
+main {
     text-align: center;
-    padding: 100px 20px;
+    padding: 60px 20px;
+    flex: 1;
 }
-h1{
-    font-size: 42px;
+
+.dashboard {
+    width: 86%;
+    max-width: 1200px;
+    margin: 55px auto;
 }
-footer{
-    text-align: center;
-    padding: 20px;
+
+.welcome {
+    text-align: left;
+    margin-bottom: 40px;
+}
+
+.welcome h1 {
+    color: #244b35;
+    font-size: 36px;
+}
+
+.welcome p {
+    color: #68776c;
+}
+
+.eyebrow {
+    color: #43865b;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* =================================
+   4. KARTICE
+================================= */
+
+.izbor-korisnika {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 35px;
+    margin-top: 40px;
+}
+
+.kartica,
+.dashboard-card {
+    background-color: white;
+    width: 300px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+.kartica:hover,
+.dashboard-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+}
+
+.ikonica,
+.card-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+}
+
+.kartica p,
+.dashboard-card p {
+    color: #68776c;
+    line-height: 1.6;
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.dashboard-card {
+    width: 100%;
+    text-align: left;
+}
+
+.dashboard-card h2 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+/* =================================
+   5. DUGMAD I LINKOVI
+================================= */
+
+.dugme,
+.card-button {
+    display: inline-block;
+    background-color: #244b35;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 10px;
+    text-decoration: none;
+    margin-top: 15px;
+    border: none;
+    cursor: pointer;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.dugme:hover,
+.card-button:hover {
+    background-color: #43865b;
+}
+
+.coming-soon {
+    display: inline-block;
     background-color: #e1eadc;
+    color: #526d53;
+    padding: 10px 15px;
+    border-radius: 8px;
+    font-size: 13px;
+}
+
+/* =================================
+   6. PONUDE
+================================= */
+
+.ponuda {
+    background-color: white;
+    max-width: 650px;
+    margin: 25px auto;
+    padding: 25px;
+    border-radius: 15px;
+    text-align: left;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    border-left: 5px solid #43865b;
+}
+
+.ponuda h2 {
+    margin-top: 0;
+}
+
+.ponuda p {
+    color: #68776c;
+    margin: 8px 0;
+}
+
+/* =================================
+   7. FORME - REGISTRACIJA I PRIJAVA
+================================= */
+
+form {
+    background-color: white;
+    max-width: 450px;
+    margin: 30px auto;
+    padding: 35px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    text-align: left;
+}
+
+label {
+    display: block;
+    margin-top: 15px;
+    margin-bottom: 7px;
+    font-weight: bold;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #d6dfd2;
+    border-radius: 8px;
+    font-size: 15px;
+    font-family: Arial, sans-serif;
+    outline: none;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #43865b;
+    box-shadow: 0 0 0 3px rgba(67, 134, 91, 0.12);
+}
+
+button {
+    font-family: Arial, sans-serif;
+}
+
+form button {
+    width: 100%;
+    margin-top: 25px;
+}
+
+/* =================================
+   8. PORUKE
+================================= */
+
+.flash-message {
+    background-color: #e1eadc;
+    color: #244b35;
+    padding: 12px;
+    border-radius: 8px;
+    margin: 15px auto;
+    max-width: 450px;
+}
+
+/* =================================
+   9. FOOTER
+================================= */
+
+footer {
+    background-color: #e1eadc;
+    text-align: center;
+    padding: 18px;
+    color: #526d53;
+    font-size: 13px;
+}
+
+/* =================================
+   10. PRILAGODJAVANJE TELEFONIMA
+================================= */
+
+@media (max-width: 700px) {
+
+    .navbar {
+        padding: 18px 5%;
+    }
+
+    .dashboard {
+        width: 90%;
+        margin: 35px auto;
+    }
+
+    .dashboard-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .welcome h1 {
+        font-size: 28px;
+    }
+
+    h1 {
+        font-size: 30px;
+    }
+
+    header {
+        padding: 20px;
+    }
+
+    .kartica {
+        width: 100%;
+        max-width: 350px;
+    }
+
+    form {
+        width: 92%;
+        padding: 25px;
+    }
 }

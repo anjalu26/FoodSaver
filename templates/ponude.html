@@ -1,0 +1,53 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Ponude - FoodSaver</title>
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+
+    <h1>Dostupne ponude</h1>
+
+    {% if stavke %}
+
+        {% for stavka, ponuda, artikal, objekat, status, jedinica in stavke %}
+
+            <div class="ponuda">
+
+                <h2>{{ artikal.naziv_artikla }}</h2>
+
+                <p>Prodajni objekat: {{ objekat.naziv_objekta }}</p>
+
+                <p>Mesto: {{ objekat.mesto }}</p>
+
+                <p>Količina: {{ stavka.kolicina }}</p>
+
+                <p>Redovna cena: {{ stavka.redovna_cena }} RSD</p>
+
+                <p>Akcijska cena: {{ stavka.akcijska_cena }} RSD</p>
+
+                <p>Rok trajanja: {{ stavka.rok_trajanja }}</p>
+
+                <p>Status ponude: {{ status.opis_statusa }}</p>
+
+                <p>Rok važenja ponude: {{ ponuda.rok_vazenja }}</p>
+
+            </div>
+
+            <hr>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>Trenutno nema objavljenih ponuda.</p>
+
+    {% endif %}
+
+    <a href="{{ url_for('kupac') }}">Nazad na stranicu kupca</a>
+
+</body>
+</html>

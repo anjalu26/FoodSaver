@@ -1,0 +1,45 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Registracija - FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+
+    <h1>Registracija</h1>
+
+    {% with poruke = get_flashed_messages() %}
+        {% for poruka in poruke %}
+            <p>{{ poruka }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+
+        <label>Ime:</label>
+        <input type="text" name="ime" required>
+
+        <label>Prezime:</label>
+        <input type="text" name="prezime" required>
+
+        <label>Email:</label>
+        <input type="email" name="email" required>
+
+        <label>Telefon:</label>
+        <input type="text" name="telefon">
+
+        <label>Lozinka:</label>
+        <input type="password" name="lozinka" required>
+
+        <button type="submit">Registruj se</button>
+
+    </form>
+
+    <p>Već imate nalog?
+        <a href="{{ url_for('prijava') }}">Prijavite se</a>
+    </p>
+
+</body>
+</html>

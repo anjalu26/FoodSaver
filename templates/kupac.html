@@ -1,0 +1,38 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kupac - FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <header>
+        <h1>FoodSaver</h1>
+        <h2>Dobro došli!</h2>
+        <p>Pronađite povoljne ponude i rezervišite proizvode.</p>
+    </header>
+
+    <main>
+        <section>
+            <h2>Dostupne funkcionalnosti</h2>
+
+            <a href="{{ url_for('ponude') }}">
+                Pogledaj dostupne ponude
+            </a>
+
+            <br><br>
+
+            <a href="{{ url_for('odjava') }}">
+                Odjavi se
+            </a>
+        </section>
+    </main>
+
+</body>
+</html>

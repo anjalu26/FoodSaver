@@ -28,6 +28,11 @@ class ProdajniObjekat(db.Model):
     mesto = db.Column(db.String(100), nullable=False)
     telefon_objekta = db.Column(db.String(20))
 
+    sifra_korisnika = db.Column(
+        db.Integer,
+        db.ForeignKey('korisnici.sifra_korisnika'),
+        nullable=True
+    )
 class Ponuda(db.Model):
     __tablename__ = 'ponude'
 
@@ -140,6 +145,7 @@ class Korisnik(db.Model):
     email = db.Column(db.String(120),unique=True, nullable=False)
     telefon = db.Column(db.String(20))
     lozinka = db.Column(db.String(255), nullable=False)
+    uloga = db.Column(db.String(20),nullable=False,default="kupac")
 
 
 class StatusRezervacije(db.Model):

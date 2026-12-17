@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Izveštaji o prodaji | FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Food<span>Saver</span></a>
+    <a href="{{ url_for('odjava') }}" class="logout">Odjava</a>
+</nav>
+
+<main class="dashboard">
+    <section class="welcome">
+        <p class="eyebrow">PRODAJNI PARTNER</p>
+        <h1>Izveštaji o prodaji 🌸</h1>
+        <p>Kreirajte i pregledajte izveštaje o ostvarenoj prodaji.</p>
+    </section>
+
+    {% with poruke = get_flashed_messages(with_categories=true) %}
+        {% for kategorija, poruka in poruke %}
+            <div class="flash-message">{{ poruka }}</div>
+        {% endfor %}
+    {% endwith %}
+
+    <form method="POST">
+        <h2>Novi izveštaj</h2>
+
+        <label>Prodajni objekat</label>
+        <select name="sifra_objekta" required>
+            <option value="">Izaberite objekat</option>
+            {% for objekat in objekti %}
+                <option value="{{ objekat.sifra_objekta }}">
+                    {{ objekat.naziv_objekta }}
+                </option>
+            {% endfor %}
+        </select>
+
+        <label>Period od</label>
+        <input type="date" name="period_od" required>
+
+        <label>Period do</label>
+        <input type="date" name="period_do" required>
+
+        <button type="submit" class="dugme">Kreiraj izveštaj</button>
+    </form>
+
+    <h2>Prethodni izveštaji</h2>
+
+    {% for izvestaj, objekat in izvestaji %}
+        <div class="ponuda">
+            <h2>{{ objekat.naziv_objekta }}</h2>
+            <p>Period: {{ izvestaj.period_od.strftime('%d.%m.%Y.') }}
+                – {{ izvestaj.period_do.strftime('%d.%m.%Y.') }}</p>
+            <p>Datum kreiranja:
+                {{ izvestaj.datum_izvestaja.strftime('%d.%m.%Y.') }}</p>
+
+            <a class="dugme"
+               href="{{ url_for('detalji_izvestaja',
+               sifra_izvestaja=izvestaj.sifra_izvestaja) }}">
+                Pogledaj izveštaj
+            </a>
+        </div>
+    {% else %}
+        <p>Još uvek nema kreiranih izveštaja.</p>
+    {% endfor %}
+
+    <a href="{{ url_for('prodavac') }}" class="dugme">Nazad</a>
+</main>
+
+<footer>FoodSaver © 2026 | Manje bacanja, više uštede 🌿</footer>
+
+</body>
+</html>

@@ -1,0 +1,48 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <title>Novi objekat | FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('prodavac') }}" class="logout">Nazad</a>
+    </nav>
+
+    <main>
+        <h1>Dodavanje prodajnog objekta</h1>
+        <p>Unesite podatke o svom prodajnom objektu.</p>
+
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <p class="flash-message">{{ poruka }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Naziv objekta:</label>
+            <input type="text" name="naziv_objekta" required>
+
+            <label>Adresa:</label>
+            <input type="text" name="adresa_objekta" required>
+
+            <label>Mesto:</label>
+            <input type="text" name="mesto" required>
+
+            <label>Telefon:</label>
+            <input type="text" name="telefon_objekta">
+
+            <button type="submit" class="dugme">
+                Sačuvaj objekat
+            </button>
+
+        </form>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervacija | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('ponude') }}" class="logout">Nazad</a>
+    </nav>
+
+    <main>
+        <h1>Rezervacija artikla</h1>
+
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <p class="flash-message">{{ poruka }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <div class="dashboard-card">
+
+           <h2>{{ artikal.naziv_artikla }}</h2>
+
+            <p>
+                <strong>Ukupna količina:</strong>
+                {{ stavka.kolicina }}
+            </p>
+
+            <p>
+                <strong>Dostupna količina:</strong>
+                {{ dostupno }}
+            </p>
+
+            <p>
+                <strong>Akcijska cena:</strong>
+                {{ stavka.akcijska_cena }} RSD
+            </p>
+
+            <form method="POST">
+
+                <label for="kolicina">Količina za rezervaciju:</label>
+                <input
+                    type="number"
+                    id="kolicina"
+                    name="kolicina"
+                    min="0.01"
+                    max="{{ dostupno }}"
+                    step="0.01"
+                    required
+                >
+
+                <label for="rok_preuzimanja">Datum preuzimanja:</label>
+                <input
+                    type="date"
+                    id="rok_preuzimanja"
+                    name="rok_preuzimanja"
+                    min="{{ date.today().isoformat() }}"
+                    max="{{ ponuda.rok_vazenja.isoformat() }}"
+                    required
+                >
+
+                <button type="submit" class="dugme">
+                    Potvrdi rezervaciju
+                </button>
+
+            </form>
+
+        </div>
+    </main>
+
+</body>
+</html>

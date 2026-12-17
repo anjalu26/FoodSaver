@@ -1,0 +1,87 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nalozi za isplatu | FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Food<span>Saver</span></a>
+    <a href="{{ url_for('prodavac') }}" class="logout">Nazad</a>
+</nav>
+
+<main class="dashboard">
+
+    <section class="welcome">
+        <h1>Nalozi za isplatu</h1>
+        <p>Kreiranje i pregled isplata prodajnim objektima.</p>
+    </section>
+
+    {% with poruke = get_flashed_messages() %}
+        {% for poruka in poruke %}
+            <p class="flash-message">{{ poruka }}</p>
+        {% endfor %}
+    {% endwith %}
+
+    <div class="dashboard-card">
+        <h2>Kreiraj novi nalog</h2>
+
+        <form method="POST">
+
+            <label>Prodajni objekat:</label>
+
+            <select name="sifra_objekta" required>
+                <option value="">Izaberite objekat</option>
+
+                {% for objekat in objekti %}
+                    <option value="{{ objekat.sifra_objekta }}">
+                        {{ objekat.naziv_objekta }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="card-button">
+                Kreiraj nalog za isplatu
+            </button>
+
+        </form>
+    </div>
+
+    <section class="dashboard-grid">
+
+        {% for nalog, objekat in nalozi %}
+
+            <div class="dashboard-card">
+                <h2>Nalog #{{ nalog.sifra_naloga }}</h2>
+
+                <p><strong>Objekat:</strong> {{ objekat.naziv_objekta }}</p>
+                <p><strong>Datum:</strong> {{ nalog.datum_naloga }}</p>
+                <p><strong>Iznos:</strong> {{ nalog.iznos_isplate }} RSD</p>
+
+                {% set potvrda = namespace(status="Nepoznato") %}
+
+                <p><strong>Status isplate:</strong>
+                    {% for p in [] %}{% endfor %}
+                    Pogledajte evidenciju potvrde.
+                </p>
+
+                <form method="POST"
+                      action="{{ url_for('potvrdi_isplatu', sifra_naloga=nalog.sifra_naloga) }}">
+                    <button type="submit" class="card-button">
+                        Potvrdi isplatu
+                    </button>
+                </form>
+            </div>
+
+        {% endfor %}
+
+    </section>
+
+</main>
+
+</body>
+</html>

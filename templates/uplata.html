@@ -1,0 +1,73 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Uplata | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('moje_rezervacije') }}" class="logout">
+            Nazad
+        </a>
+    </nav>
+
+    <main class="dashboard">
+
+        <section class="welcome">
+            <p class="eyebrow">FOODSAVER</p>
+            <h1>Evidentiranje uplate</h1>
+            <p>Izaberite način plaćanja za svoju rezervaciju.</p>
+        </section>
+
+        <div class="dashboard-card">
+
+            <h2>Podaci o uplati</h2>
+
+            <p>
+                <strong>Broj rezervacije:</strong>
+                {{ rezervacija.sifra_rezervacije }}
+            </p>
+
+            <p>
+                <strong>Ukupan iznos:</strong>
+                {{ "%.2f"|format(ukupan_iznos) }} RSD
+            </p>
+
+            <form method="POST">
+
+                <label for="sifra_nacina">Način plaćanja:</label>
+
+                <select name="sifra_nacina"
+                        id="sifra_nacina"
+                        required>
+
+                    <option value="">Izaberite način plaćanja</option>
+
+                    {% for nacin in nacini %}
+                        <option value="{{ nacin.sifra_nacina }}">
+                            {{ nacin.naziv_nacina }}
+                        </option>
+                    {% endfor %}
+
+                </select>
+
+                <button type="submit" class="card-button">
+                    Evidentiraj uplatu
+                </button>
+
+            </form>
+
+        </div>
+
+    </main>
+
+</body>
+</html>

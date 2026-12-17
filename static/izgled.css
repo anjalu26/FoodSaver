@@ -9,9 +9,9 @@
 
 body {
     margin: 0;
-    font-family: Arial, sans-serif;
-    background-color: #f5f5ed;
-    color: #244b35;
+    font-family: 'Arial', sans-serif;
+    background-color: #fff7fa;
+    color: #59434d;
     min-height: 100vh;
     display: flex;
     flex-direction: column;
@@ -20,10 +20,11 @@ body {
 h1 {
     font-size: 38px;
     margin-bottom: 15px;
+    color: #704b5b;
 }
 
 h2 {
-    color: #244b35;
+    color: #704b5b;
 }
 
 p {
@@ -35,7 +36,7 @@ p {
 ================================= */
 
 header {
-    background-color: #244b35;
+    background-color: #e9afc5;
     color: white;
     padding: 20px 50px;
 }
@@ -51,11 +52,12 @@ header h2 {
 }
 
 .navbar {
-    background-color: #244b35;
+    background-color: #e9afc5;
     padding: 20px 7%;
     display: flex;
     justify-content: space-between;
     align-items: center;
+    box-shadow: 0 3px 15px rgba(180, 112, 140, 0.12);
 }
 
 .logo {
@@ -66,20 +68,21 @@ header h2 {
 }
 
 .logo span {
-    color: #b5d5a7;
+    color: #dcebd5;
 }
 
 .logout {
-    background-color: white;
-    color: #244b35;
+    background-color: #fff7fa;
+    color: #a75e7d;
     text-decoration: none;
     padding: 11px 22px;
-    border-radius: 8px;
+    border-radius: 20px;
     transition: 0.3s;
 }
 
 .logout:hover {
-    background-color: #dcebd5;
+    background-color: #f8dce7;
+    transform: translateY(-2px);
 }
 
 /* =================================
@@ -104,16 +107,16 @@ main {
 }
 
 .welcome h1 {
-    color: #244b35;
+    color: #a75e7d;
     font-size: 36px;
 }
 
 .welcome p {
-    color: #68776c;
+    color: #907d85;
 }
 
 .eyebrow {
-    color: #43865b;
+    color: #91a987;
     font-size: 12px;
     font-weight: bold;
     letter-spacing: 2px;
@@ -133,18 +136,20 @@ main {
 
 .kartica,
 .dashboard-card {
-    background-color: white;
+    background-color: #ffffff;
     width: 300px;
     padding: 35px 25px;
-    border-radius: 20px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+    border-radius: 24px;
+    border: 1px solid #f5dce6;
+    box-shadow: 0 6px 22px rgba(190, 125, 151, 0.10);
     transition: 0.3s;
 }
 
 .kartica:hover,
 .dashboard-card:hover {
-    transform: translateY(-8px);
-    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+    transform: translateY(-7px);
+    box-shadow: 0 12px 28px rgba(190, 125, 151, 0.18);
+    border-color: #e9afc5;
 }
 
 .ikonica,
@@ -155,7 +160,7 @@ main {
 
 .kartica p,
 .dashboard-card p {
-    color: #68776c;
+    color: #907d85;
     line-height: 1.6;
 }
 
@@ -182,29 +187,31 @@ main {
 .dugme,
 .card-button {
     display: inline-block;
-    background-color: #244b35;
+    background-color: #d98ba9;
     color: white;
     padding: 14px 25px;
-    border-radius: 10px;
+    border-radius: 22px;
     text-decoration: none;
     margin-top: 15px;
     border: none;
     cursor: pointer;
     font-size: 15px;
+    font-weight: bold;
     transition: 0.3s;
 }
 
 .dugme:hover,
 .card-button:hover {
-    background-color: #43865b;
+    background-color: #bd718f;
+    transform: translateY(-2px);
 }
 
 .coming-soon {
     display: inline-block;
-    background-color: #e1eadc;
-    color: #526d53;
+    background-color: #e8f0e4;
+    color: #718d68;
     padding: 10px 15px;
-    border-radius: 8px;
+    border-radius: 15px;
     font-size: 13px;
 }
 
@@ -217,23 +224,24 @@ main {
     max-width: 650px;
     margin: 25px auto;
     padding: 25px;
-    border-radius: 15px;
+    border-radius: 20px;
     text-align: left;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
-    border-left: 5px solid #43865b;
+    box-shadow: 0 5px 20px rgba(190, 125, 151, 0.09);
+    border-left: 5px solid #a8c5a0;
 }
 
 .ponuda h2 {
     margin-top: 0;
+    color: #a75e7d;
 }
 
 .ponuda p {
-    color: #68776c;
+    color: #907d85;
     margin: 8px 0;
 }
 
 /* =================================
-   7. FORME - REGISTRACIJA I PRIJAVA
+   7. FORME
 ================================= */
 
 form {
@@ -241,8 +249,9 @@ form {
     max-width: 450px;
     margin: 30px auto;
     padding: 35px;
-    border-radius: 18px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.07);
+    border-radius: 24px;
+    border: 1px solid #f5dce6;
+    box-shadow: 0 6px 22px rgba(190, 125, 151, 0.10);
     text-align: left;
 }
 
@@ -251,6 +260,7 @@ label {
     margin-top: 15px;
     margin-bottom: 7px;
     font-weight: bold;
+    color: #795967;
 }
 
 input,
@@ -258,18 +268,20 @@ select,
 textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #d6dfd2;
-    border-radius: 8px;
+    border: 1px solid #ebcbd8;
+    border-radius: 12px;
     font-size: 15px;
     font-family: Arial, sans-serif;
     outline: none;
+    background-color: #fffbfd;
+    color: #59434d;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: #43865b;
-    box-shadow: 0 0 0 3px rgba(67, 134, 91, 0.12);
+    border-color: #d98ba9;
+    box-shadow: 0 0 0 3px rgba(217, 139, 169, 0.15);
 }
 
 button {
@@ -286,12 +298,13 @@ form button {
 ================================= */
 
 .flash-message {
-    background-color: #e1eadc;
-    color: #244b35;
+    background-color: #f8e3eb;
+    color: #995a75;
     padding: 12px;
-    border-radius: 8px;
+    border-radius: 12px;
     margin: 15px auto;
     max-width: 450px;
+    border: 1px solid #efc8d8;
 }
 
 /* =================================
@@ -299,15 +312,28 @@ form button {
 ================================= */
 
 footer {
-    background-color: #e1eadc;
+    background-color: #f3e2e9;
     text-align: center;
     padding: 18px;
-    color: #526d53;
+    color: #896a78;
     font-size: 13px;
 }
 
 /* =================================
-   10. PRILAGODJAVANJE TELEFONIMA
+   10. DODATNI DETALJI
+================================= */
+
+a {
+    transition: 0.3s;
+}
+
+::selection {
+    background-color: #f2c6d7;
+    color: #704b5b;
+}
+
+/* =================================
+   11. TELEFONI
 ================================= */
 
 @media (max-width: 700px) {

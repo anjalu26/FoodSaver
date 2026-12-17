@@ -3,51 +3,130 @@
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
-    <title>Ponude - FoodSaver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ponude | FoodSaver</title>
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='izgled.css') }}">
 </head>
+
 <body>
 
-    <h1>Dostupne ponude</h1>
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('kupac') }}" class="logout">Nazad</a>
+    </nav>
 
-    {% if stavke %}
+    <main class="dashboard">
 
-        {% for stavka, ponuda, artikal, objekat, status, jedinica in stavke %}
+        <section class="welcome">
+            <p class="eyebrow">FOODSAVER</p>
+            <h1>Dostupne ponude</h1>
+            <p>Pregled svih objavljenih ponuda.</p>
+        </section>
 
-            <div class="ponuda">
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <p class="flash-message">{{ poruka }}</p>
+            {% endfor %}
+        {% endwith %}
 
-                <h2>{{ artikal.naziv_artikla }}</h2>
+        {% if stavke %}
 
-                <p>Prodajni objekat: {{ objekat.naziv_objekta }}</p>
+            <section class="dashboard-grid">
 
-                <p>Mesto: {{ objekat.mesto }}</p>
+                {% for stavka, ponuda, artikal, objekat, status, jedinica in stavke %}
 
-                <p>Količina: {{ stavka.kolicina }}</p>
+                    <div class="dashboard-card">
 
-                <p>Redovna cena: {{ stavka.redovna_cena }} RSD</p>
+                        <div class="card-icon">🛍️</div>
 
-                <p>Akcijska cena: {{ stavka.akcijska_cena }} RSD</p>
+                        <h2>{{ artikal.naziv_artikla }}</h2>
 
-                <p>Rok trajanja: {{ stavka.rok_trajanja }}</p>
+                        <p>
+                            {{ artikal.opis_artikla or "Bez opisa" }}
+                        </p>
 
-                <p>Status ponude: {{ status.opis_statusa }}</p>
+                        <p>
+                            <strong>Prodajni objekat:</strong>
+                            {{ objekat.naziv_objekta }}
+                        </p>
 
-                <p>Rok važenja ponude: {{ ponuda.rok_vazenja }}</p>
+                        <p>
+                            <strong>Adresa:</strong>
+                            {{ objekat.adresa_objekta }},
+                            {{ objekat.mesto }}
+                        </p>
 
+                        <p>
+                            <strong>Količina:</strong>
+                            {{ stavka.kolicina }}
+                            {{ jedinica.naziv_jedinice }}
+                        </p>
+
+                        <p>
+                            <strong>Redovna cena:</strong>
+                            {{ stavka.redovna_cena or "Nije uneta" }} RSD
+                        </p>
+
+                        {% if stavka.akcijska_cena %}
+                            <p>
+                                <strong>Akcijska cena:</strong>
+                                {{ stavka.akcijska_cena }} RSD
+                            </p>
+                        {% endif %}
+
+                        <p>
+                            <strong>Status:</strong>
+                            {{ status.opis_statusa }}
+                        </p>
+
+                        <p>
+                            <strong>Rok važenja ponude:</strong>
+                            {{ ponuda.rok_vazenja }}
+                        </p>
+
+                        <p>
+                            <strong>Rok trajanja artikla:</strong>
+                            {{ stavka.rok_trajanja or "Nije unet" }}
+                        </p>
+
+                        {% if status.opis_statusa == "Aktivna" and ponuda.rok_vazenja >= date.today() %}
+
+                            <a href="{{ url_for(
+                                'rezervisi',
+                                sifra_ponude=ponuda.sifra_ponude,
+                                sifra_artikla=artikal.sifra_artikla
+                            ) }}" class="card-button">
+                                Rezerviši
+                            </a>
+
+                        {% else %}
+
+                            <p>Ponuda trenutno nije dostupna za rezervaciju.</p>
+
+                        {% endif %}
+
+                    </div>
+
+                {% endfor %}
+
+            </section>
+
+        {% else %}
+
+            <div class="dashboard-card">
+                <h2>Trenutno nema ponuda</h2>
+                <p>Nove ponude će se pojaviti ovde.</p>
             </div>
 
-            <hr>
+        {% endif %}
 
-        {% endfor %}
+    </main>
 
-    {% else %}
-
-        <p>Trenutno nema objavljenih ponuda.</p>
-
-    {% endif %}
-
-    <a href="{{ url_for('kupac') }}">Nazad na stranicu kupca</a>
+    <footer>
+        <p>FoodSaver © 2026 | Manje bacanja, više uštede.</p>
+    </footer>
 
 </body>
 </html>

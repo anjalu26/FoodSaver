@@ -94,7 +94,7 @@ class SadrzajPonude(db.Model):
     )
 
     kolicina = db.Column(Numeric(10, 2), nullable=False)
-    redovna_cena = db.Column(Numeric(10, 2), nullable=False)
+    redovna_cena = db.Column(Numeric(10, 2), nullable=True)
     akcijska_cena = db.Column(Numeric(10, 2))
     rok_trajanja = db.Column(db.Date)
 

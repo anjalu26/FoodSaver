@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova ponuda | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('prodavac') }}" class="logout">Nazad</a>
+    </nav>
+
+    <main>
+        <h1>Kreiranje nove ponude</h1>
+        <p>Unesite podatke o artiklu i ponudi.</p>
+
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <p class="flash-message">{{ poruka }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label>Prodajni objekat:</label>
+            <select name="sifra_objekta" required>
+                <option value="">Izaberite objekat</option>
+                {% for objekat in objekti %}
+                    <option value="{{ objekat.sifra_objekta }}">
+                        {{ objekat.naziv_objekta }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Naziv artikla:</label>
+            <input
+                type="text"
+                name="naziv_artikla"
+                placeholder="Npr. Jabuke, mleko, sir..."
+                required
+            >
+
+            <label>Jedinica mere:</label>
+            <select name="sifra_jedinice" required>
+                <option value="">Izaberite jedinicu mere</option>
+                {% for jedinica in jedinice %}
+                    <option value="{{ jedinica.sifra_jedinice }}">
+                        {{ jedinica.naziv_jedinice }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Količina:</label>
+            <input
+                type="number"
+                name="kolicina"
+                min="0.01"
+                step="0.01"
+                placeholder="Npr. 3 ili 0.5"
+                required
+            >
+
+            <label>Redovna cena (opciono):</label>
+            <input
+                type="number"
+                name="redovna_cena"
+                min="0.01"
+                step="0.01"
+                placeholder="Unesite redovnu cenu"
+            >
+
+            <label>Akcijska cena:</label>
+            <input
+                type="number"
+                name="akcijska_cena"
+                min="0.01"
+                step="0.01"
+                placeholder="Unesite akcijsku cenu"
+                required
+            >
+
+            <label>Status ponude:</label>
+            <select name="sifra_statusa" required>
+                <option value="">Izaberite status</option>
+                {% for status in statusi %}
+                    <option value="{{ status.sifra_statusa_ponude }}">
+                        {{ status.opis_statusa }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <label>Rok važenja ponude:</label>
+            <input type="date" name="rok_vazenja" required>
+
+            <label>Rok trajanja artikla (opciono):</label>
+            <input type="date" name="rok_trajanja">
+
+            <button type="submit" class="dugme">
+                Sačuvaj ponudu
+            </button>
+
+        </form>
+    </main>
+
+</body>
+</html>

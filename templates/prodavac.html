@@ -1,56 +1,122 @@
+
 <!DOCTYPE html>
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Prodavac | FoodSaver</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
 </head>
+
 <body>
+
     <nav class="navbar">
-        <a href="/" class="logo">Food<span>Saver</span></a>
-        <a href="{{ url_for('odjava') }}" class="logout">Odjava</a>
+        <a href="/" class="logo">Food<span>Saver</span>🌿</a>
+
+        <a href="{{ url_for('odjava') }}" class="logout">
+            Odjavi se
+        </a>
     </nav>
 
-    <main class="dashboard">
-        <section class="welcome">
-            <p class="eyebrow">PRODAVNI PARTNER</p>
+    <main class="dashboard seller-dashboard">
+
+        <section class="welcome seller-welcome">
+            <div class="hero-label">
+                🌿 PRODAJNI PARTNER
+            </div>
+
             <h1>Dobro došli u FoodSaver!</h1>
-            <p>Upravljajte svojim ponudama i pratite prodaju na jednom mestu.</p>
+
+            <p>
+                Upravljajte svojim ponudama i pratite prodaju
+                na jednom mestu.
+            </p>
         </section>
 
-        <section class="dashboard-grid">
+        <section class="dashboard-grid seller-grid">
+
             <div class="dashboard-card">
                 <div class="card-icon">🛍️</div>
+
                 <h2>Nova ponuda</h2>
-                <p>Dodajte artikle i formirajte povoljne ponude.</p>
-                <a href="{{ url_for('nova_ponuda') }}" class="card-button">Kreiraj ponudu</a>
+
+                <p>
+                    Dodajte artikle i formirajte povoljne ponude.
+                </p>
+
+                <a href="{{ url_for('nova_ponuda') }}" class="card-button">
+                    Kreiraj ponudu <span>→</span>
+                </a>
             </div>
 
             <div class="dashboard-card">
                 <div class="card-icon">🏪</div>
+
                 <h2>Prodajni objekti</h2>
-                <p>Dodajte prodajni objekat u kome nudite artikle.</p>
-                <a href="{{ url_for('novi_objekat') }}" class="card-button">Dodaj objekat</a>
+
+                <p>
+                    Dodajte prodajni objekat u kome nudite artikle.
+                </p>
+
+                <a href="{{ url_for('novi_objekat') }}" class="card-button">
+                    Dodaj objekat <span>→</span>
+                </a>
             </div>
-<div class="dashboard-card">
+
+            <div class="dashboard-card">
                 <div class="card-icon">📊</div>
+
                 <h2>Izveštaji o prodaji</h2>
-                <p>Pratite ostvarenu prodaju i rezultate.</p>
-                <a href="{{ url_for('izvestaji_o_prodaji') }}" class="card-button">Pogledaj izveštaje</a>
+
+                <p>
+                    Pratite ostvarenu prodaju i rezultate.
+                </p>
+
+                <a href="{{ url_for('izvestaji_o_prodaji') }}" class="card-button">
+                    Pogledaj izveštaje <span>→</span>
+                </a>
             </div>
 
             <div class="dashboard-card">
                 <div class="card-icon">💳</div>
+
                 <h2>Nalozi za isplatu</h2>
-                <p>Pregledajte i evidentirajte isplate.</p>
-                <a href="{{ url_for('nalozi_za_isplatu') }}" class="card-button">Pogledaj naloge</a>
+
+                <p>
+                    Pregledajte i evidentirajte isplate.
+                </p>
+
+                <a href="{{ url_for('nalozi_za_isplatu') }}" class="card-button">
+                    Pogledaj naloge <span>→</span>
+                </a>
             </div>
+
         </section>
+
     </main>
 
-    <footer>
-        <p>FoodSaver © 2026 | Manje bacanja, više uštede.</p>
+    <footer class="main-footer">
+
+        <a href="/" class="footer-logo">
+            Food<span>Saver</span> 🌿
+        </a>
+
+        <p class="footer-message">
+            Čuvamo hranu. Čuvamo planetu. Gradimo bolju budućnost.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-copy">
+            © 2026 FoodSaver. Sva prava zadržana.
+        </p>
+
     </footer>
+
 </body>
 </html>

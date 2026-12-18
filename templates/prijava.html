@@ -3,34 +3,80 @@
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
-    <title>Prijava - FoodSaver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prijava | FoodSaver</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
 </head>
+
 <body>
 
-    <h1>Prijava</h1>
+    <header class="navbar">
+        <a href="{{ url_for('pocetna') }}" class="logo">
+            Food<span>Saver</span>🌿
+        </a>
+    </header>
 
-    {% with poruke = get_flashed_messages() %}
-        {% for poruka in poruke %}
-            <p>{{ poruka }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="auth-main">
 
-    <form method="POST">
+        <section class="auth-heading">
+            <div class="hero-label">🌿 DRAGO NAM JE ŠTO STE PONOVO SA NAMA</div>
+            <h1>Dobro došli nazad!</h1>
+            <p>Prijavite se na svoj FoodSaver nalog.</p>
+        </section>
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <div class="flash-message auth-flash">
+                    {{ poruka }}
+                </div>
+            {% endfor %}
+        {% endwith %}
 
-        <label>Lozinka:</label>
-        <input type="password" name="lozinka" required>
+        <form method="POST" class="auth-form">
 
-        <button type="submit">Prijavi se</button>
+            <h2>Prijava</h2>
 
-    </form>
+            <label for="email">Email adresa:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Unesite email adresu" required>
 
-    <p>Nemate nalog?
-        <a href="{{ url_for('registracija') }}">Registrujte se</a>
-    </p>
+            <label for="lozinka">Lozinka:</label>
+            <input type="password" id="lozinka" name="lozinka"
+                   placeholder="Unesite lozinku" required>
+
+            <button type="submit" class="auth-button">
+                Prijavi se
+            </button>
+
+            <p class="auth-switch">
+                Nemate nalog?
+                <a href="{{ url_for('registracija') }}">Registrujte se</a>
+            </p>
+
+        </form>
+
+    </main>
+
+    <footer class="main-footer">
+        <a href="{{ url_for('pocetna') }}" class="footer-logo">
+            Food<span>Saver</span> 🌿
+        </a>
+
+        <p class="footer-message">
+            Čuvamo hranu. Čuvamo planetu. Gradimo bolju budućnost.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-copy">
+            © 2026 FoodSaver. Sva prava zadržana.
+        </p>
+    </footer>
 
 </body>
 </html>

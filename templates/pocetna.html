@@ -1,48 +1,139 @@
+
 <!DOCTYPE html>
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ naslov }}</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
     <link rel="stylesheet"
           href="{{ url_for('static', filename='izgled.css') }}">
 </head>
+
 <body>
 
-    <header>
-        <h2>{{ naslov }}</h2>
+    <header class="navbar">
+        <a href="{{ url_for('pocetna') }}" class="logo">
+            Food<span>Saver</span>🌿
+        </a>
+
+    
     </header>
 
-    <main>
-        <h1>Planetu spasi i glad ugasi!</h1>
-        <p>Dobro došli na Food Saver!</p>
+    <main class="pocetna-main">
 
-        <h2>Izaberite vrstu korisnika</h2>
+        <section class="hero">
 
-        <div class="izbor-korisnika">
-
-            <div class="kartica">
-                <div class="ikonica">🛒</div>
-                <h2>Kupac</h2>
-                <p>Pronađi hranu po sniženim cenama.</p>
-                <a class="dugme" href="{{ url_for('kupac') }}">
-                    Pronađi ponude
-                </a>
+            <div class="hero-label">
+                🌱 Zajedno za bolju budućnost
             </div>
 
-            <div class="kartica">
-                <div class="ikonica">🏪</div>
-                <h2>Prodavac</h2>
-                <p>Ponudi višak hrane i smanji otpad.</p>
-                <a class="dugme" href="{{ url_for('prodavac') }}">
-                    Upravljaj ponudama
-                </a>
+            <h1>Planetu spasi<br>i glad ugasi!</h1>
+
+            <p class="hero-text">
+                Svaki spašeni obrok je korak ka zdravijoj planeti.
+            </p>
+
+            <div class="welcome-box">
+                <h2>Dobro došli na FoodSaver!</h2>
+                <p>
+                    Izaberite svoju ulogu i postanite deo
+                    zajednice koja čuva hranu.
+                </p>
             </div>
 
-        </div>
+        </section>
+
+        <section class="user-section">
+
+            <h2 class="section-title">Kako želite da koristite FoodSaver?</h2>
+
+            <div class="izbor-korisnika">
+
+                <div class="kartica kupac-card">
+
+                    <div class="card-illustration kupac-illustration">
+                       🛒
+                    </div>
+
+                    <span class="card-tag">Za ljubitelje dobrih ponuda</span>
+
+                    <h2>Kupac</h2>
+
+                    <p>
+                        Otkrij kvalitetnu hranu po povoljnijim cenama
+                        i doprinesi smanjenju bacanja hrane.
+                    </p>
+
+                    <a class="dugme" href="{{ url_for('kupac') }}">
+                        Pronađi ponude
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+                <div class="kartica prodavac-card">
+
+                    <div class="card-illustration prodavac-illustration">
+                        🏬
+                    </div>
+
+                    <span class="card-tag">Za odgovorne prodavce</span>
+
+                    <h2>Prodavac</h2>
+
+                    <p>
+                        Ponudi svoje proizvode po sniženim cenama,
+                        privuci kupce i smanji bacanje hrane.
+                    </p>
+
+                    <a class="dugme" href="{{ url_for('prodavac') }}">
+                        Upravljaj ponudama
+                        <span>→</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+        <section class="mission">
+
+            <div class="mission-icon">🌍</div>
+
+            <div>
+                <h2>Mali koraci, velika promena!</h2>
+                <p>
+                    Zajedno možemo smanjiti bacanje hrane,
+                    sačuvati resurse i doprineti održivijoj budućnosti.
+                </p>
+            </div>
+
+        </section>
+
     </main>
 
-    <footer>
-        <p>Food Saver &copy; 2026</p>
+    <footer class="main-footer">
+
+    <a href="{{ url_for('pocetna') }}" class="logo">
+    Food<span>Saver</span>
+    </a>
+
+        <p class="footer-message">
+            Čuvamo hranu. Čuvamo planetu. Gradimo bolju budućnost.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-copy">
+            © 2026 FoodSaver. Sva prava zadržana.
+        </p>
+
     </footer>
 
 </body>

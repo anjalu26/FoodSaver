@@ -5,6 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Uplata | FoodSaver</title>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova ponuda | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+          <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
 
     <link rel="stylesheet"
           href="{{ url_for('static', filename='izgled.css') }}">
@@ -13,7 +21,7 @@
 <body>
 
     <nav class="navbar">
-        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="/" class="logo">Food<span>Saver</span>🌿</a>
         <a href="{{ url_for('moje_rezervacije') }}" class="logout">
             Nazad
         </a>

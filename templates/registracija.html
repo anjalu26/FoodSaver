@@ -3,50 +3,98 @@
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
-    <title>Registracija - FoodSaver</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registracija | FoodSaver</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
     <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
 </head>
+
 <body>
 
-    <h1>Registracija</h1>
+    <header class="navbar">
+        <a href="{{ url_for('pocetna') }}" class="logo">
+            Food<span>Saver</span>🌿
+        </a>
+    </header>
 
-    {% with poruke = get_flashed_messages() %}
-        {% for poruka in poruke %}
-            <p>{{ poruka }}</p>
-        {% endfor %}
-    {% endwith %}
+    <main class="auth-main registration-main">
 
-    <form method="POST">
+        <section class="auth-heading">
+            <div class="hero-label">🌱 POSTANITE DEO NAŠE ZAJEDNICE</div>
+            <h1>Pridružite se FoodSaver-u!</h1>
+            <p>Kreirajte nalog i zajedno sa nama čuvajte hranu i planetu.</p>
+        </section>
 
-        <label>Ime:</label>
-        <input type="text" name="ime" required>
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <div class="flash-message auth-flash">
+                    {{ poruka }}
+                </div>
+            {% endfor %}
+        {% endwith %}
 
-        <label>Prezime:</label>
-        <input type="text" name="prezime" required>
+        <form method="POST" class="auth-form registration-form">
 
-        <label>Email:</label>
-        <input type="email" name="email" required>
+            <h2>Kreiranje naloga</h2>
 
-        <label>Telefon:</label>
-        <input type="text" name="telefon">
+            <label for="ime">Ime:</label>
+            <input type="text" id="ime" name="ime"
+                   placeholder="Unesite ime" required>
 
-        <label>Lozinka:</label>
-        <input type="password" name="lozinka" required>
+            <label for="prezime">Prezime:</label>
+            <input type="text" id="prezime" name="prezime"
+                   placeholder="Unesite prezime" required>
 
-        <label for="uloga">Vrsta naloga:</label>
+            <label for="email">Email adresa:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Unesite email adresu" required>
 
-        <select name="uloga" id="uloga" required>
-    <option value="kupac">Kupac</option>
-    <option value="prodavac">Prodavac</option>
-        </select>
+            <label for="telefon">Telefon:</label>
+            <input type="text" id="telefon" name="telefon"
+                   placeholder="Unesite broj telefona">
 
-        <button type="submit">Registruj se</button>
+            <label for="lozinka">Lozinka:</label>
+            <input type="password" id="lozinka" name="lozinka"
+                   placeholder="Kreirajte lozinku" required>
 
-    </form>
+            <label for="uloga">Vrsta naloga:</label>
+            <select name="uloga" id="uloga" required>
+                <option value="kupac">Kupac</option>
+                <option value="prodavac">Prodavac</option>
+            </select>
 
-    <p>Već imate nalog?
-        <a href="{{ url_for('prijava') }}">Prijavite se</a>
-    </p>
+            <button type="submit" class="auth-button">
+                Registruj se
+            </button>
+
+            <p class="auth-switch">
+                Već imate nalog?
+                <a href="{{ url_for('prijava') }}">Prijavite se</a>
+            </p>
+
+        </form>
+
+    </main>
+
+    <footer class="main-footer">
+        <a href="{{ url_for('pocetna') }}" class="footer-logo">
+            Food<span>Saver</span> 🌿
+        </a>
+
+        <p class="footer-message">
+            Čuvamo hranu. Čuvamo planetu. Gradimo bolju budućnost.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-copy">
+            © 2026 FoodSaver. Sva prava zadržana.
+        </p>
+    </footer>
 
 </body>
 </html>

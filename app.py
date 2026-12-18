@@ -23,6 +23,8 @@ from models import (
     Uplata,
     ZahtevZaObradu,
     PotvrdaTransakcije,
+    ZahtevZaIzmenu,
+    PotvrdaIzmene,
     NalogZaIsplatu,
     PotvrdaIsplate,
     IzvestajOProdaji,
@@ -212,7 +214,6 @@ def odjava():
 @app.route("/ponude")
 @zahtevaj_ulogu("kupac")
 def ponude():
-
     stavke = (
         db.session.query(
             SadrzajPonude,
@@ -222,35 +223,20 @@ def ponude():
             StatusPonude,
             JedinicaMere
         )
-        .join(
-            Ponuda,
-            SadrzajPonude.sifra_ponude == Ponuda.sifra_ponude
+        .join(Ponuda, SadrzajPonude.sifra_ponude == Ponuda.sifra_ponude)
+        .join(Artikal, SadrzajPonude.sifra_artikla == Artikal.sifra_artikla)
+        .join(ProdajniObjekat, Ponuda.sifra_objekta == ProdajniObjekat.sifra_objekta)
+        .join(StatusPonude, Ponuda.sifra_statusa_ponude == StatusPonude.sifra_statusa_ponude)
+        .join(JedinicaMere, Artikal.sifra_jedinice == JedinicaMere.sifra_jedinice)
+        .filter(
+            StatusPonude.opis_statusa == "Aktivna",
+            Ponuda.rok_vazenja >= date.today()
         )
-        .join(
-            Artikal,
-            SadrzajPonude.sifra_artikla == Artikal.sifra_artikla
-        )
-        .join(
-            ProdajniObjekat,
-            Ponuda.sifra_objekta == ProdajniObjekat.sifra_objekta
-        )
-        .join(
-            StatusPonude,
-            Ponuda.sifra_statusa_ponude ==
-            StatusPonude.sifra_statusa_ponude
-        )
-        .join(
-            JedinicaMere,
-            Artikal.sifra_jedinice == JedinicaMere.sifra_jedinice
-        )
+        .order_by(Ponuda.rok_vazenja.asc())
         .all()
     )
 
-    return render_template(
-        "ponude.html",
-        stavke=stavke,
-        date=date
-    )
+    return render_template("ponude.html", stavke=stavke, date=date)
 
 
 # =================================

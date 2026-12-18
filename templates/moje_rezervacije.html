@@ -1,137 +1,42 @@
-
 <!DOCTYPE html>
 <html lang="sr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Moje rezervacije | FoodSaver</title>
-
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='izgled.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
 </head>
-
 <body>
-
-    <nav class="navbar">
-        <a href="/" class="logo">Food<span>Saver</span></a>
-        <a href="{{ url_for('kupac') }}" class="logout">Nazad</a>
-    </nav>
-
+    <nav class="navbar"><a href="{{ url_for('kupac') }}" class="logo">Food<span>Saver</span></a><a href="{{ url_for('odjava') }}" class="logout">Odjava</a></nav>
     <main class="dashboard">
-
-        <section class="welcome">
-            <h1>Moje rezervacije</h1>
-            <p>Pregledajte svoje rezervisane artikle.</p>
-        </section>
-
-        {% with poruke = get_flashed_messages() %}
-            {% for poruka in poruke %}
-                <p class="flash-message">{{ poruka }}</p>
-            {% endfor %}
-        {% endwith %}
-
+        <h1>Moje rezervacije</h1>
+        {% with poruke = get_flashed_messages() %}{% if poruke %}{% for poruka in poruke %}<p class="flash-message">{{ poruka }}</p>{% endfor %}{% endif %}{% endwith %}
         {% if rezervacije %}
-
             <section class="dashboard-grid">
-
-                {% for rezervacija, sadrzaj, ponuda, artikal, status_rez, jedinica, uplata in rezervacije %}
-
-                    <div class="dashboard-card">
-
-                        <div class="card-icon">🛍️</div>
-
-                        <h2>{{ artikal.naziv_artikla }}</h2>
-
-                        <p>
-                            <strong>Rezervisana količina:</strong>
-                            {{ sadrzaj.kolicina }}
-                            {{ jedinica.naziv_jedinice }}
-                        </p>
-
-                        <p>
-                            <strong>Datum rezervacije:</strong>
-                            {{ rezervacija.datum_rezervacije }}
-                        </p>
-
-                        <p>
-                            <strong>Rok preuzimanja:</strong>
-                            {{ rezervacija.rok_preuzimanja }}
-                        </p>
-
-                        <p>
-                            <strong>Status:</strong>
-                            {{ status_rez.opis_statusa }}
-                        </p>
-
-                        {% if status_rez.opis_statusa == "Kreirana" %}
-
-                            <form method="POST"
-                                  action="{{ url_for('otkazi_rezervaciju', sifra_rezervacije=rezervacija.sifra_rezervacije) }}"
-                                  onsubmit="return confirm('Da li želite da otkažete rezervaciju?');">
-
-                                <button type="submit" class="card-button">
-                                    Otkaži rezervaciju
-                                </button>
-                            </form>
-
-                            <form method="POST"
-                                  action="{{ url_for('potvrdi_preuzimanje', sifra_rezervacije=rezervacija.sifra_rezervacije) }}"
-                                  onsubmit="return confirm('Da li potvrđujete da ste preuzeli artikal?');">
-
-                                <button type="submit" class="card-button">
-                                    Potvrdi preuzimanje
-                                </button>
-                            </form>
-
-                        {% elif status_rez.opis_statusa == "Preuzeta" %}
-
-                            {% if not uplata %}
-
-                                <a href="{{ url_for('evidentiraj_uplatu', sifra_rezervacije=rezervacija.sifra_rezervacije) }}"
-                                   class="card-button">
-                                    Evidentiraj uplatu
-                                </a>
-
-                            {% else %}
-
-                                <p>
-                                    <strong>Uplata:</strong>
-                                    Evidentirana
-                                </p>
-
-                                <p>
-                                    <strong>Iznos:</strong>
-                                    {{ uplata.iznos_uplate }} RSD
-                                </p>
-
-                            {% endif %}
-
-                        {% endif %}
-
-                    </div>
-
-                {% endfor %}
-
+            {% for rezervacija, sadrzaj, ponuda, artikal, status, jedinica, uplata in rezervacije %}
+                <article class="dashboard-card">
+                    <h2>{{ artikal.naziv_artikla }}</h2>
+                    <p><strong>Broj rezervacije:</strong> {{ rezervacija.sifra_rezervacije }}</p>
+                    <p><strong>Količina:</strong> {{ sadrzaj.kolicina }} {{ jedinica.naziv_jedinice }}</p>
+                    <p><strong>Datum rezervacije:</strong> {{ rezervacija.datum_rezervacije }}</p>
+                    <p><strong>Rok preuzimanja:</strong> {{ rezervacija.rok_preuzimanja }}</p>
+                    <p><strong>Status:</strong> {{ status.opis_statusa }}</p>
+                    {% if uplata %}
+                        <p><strong>Uplata:</strong> Evidentirana ({{ uplata.iznos_uplate }} RSD)</p>
+                    {% elif status.opis_statusa == 'Preuzeta' %}
+                        <a class="card-button" href="{{ url_for('evidentiraj_uplatu', sifra_rezervacije=rezervacija.sifra_rezervacije) }}">Evidentiraj uplatu</a>
+                    {% endif %}
+                    {% if status.opis_statusa == 'Kreirana' %}
+                        <form method="POST" action="{{ url_for('otkazi_rezervaciju', sifra_rezervacije=rezervacija.sifra_rezervacije) }}"><button class="card-button" type="submit">Otkaži rezervaciju</button></form>
+                        <form method="POST" action="{{ url_for('potvrdi_preuzimanje', sifra_rezervacije=rezervacija.sifra_rezervacije) }}"><button class="card-button" type="submit">Potvrdi preuzimanje</button></form>
+                    {% endif %}
+                </article>
+            {% endfor %}
             </section>
-
         {% else %}
-
-            <div class="dashboard-card">
-                <h2>Nemate rezervacija</h2>
-                <p>Kada rezervišete neku ponudu, pojaviće se ovde.</p>
-
-                <a href="{{ url_for('ponude') }}" class="card-button">
-                    Pogledaj ponude
-                </a>
-            </div>
-
+            <p>Još uvek nemate rezervacija.</p>
         {% endif %}
-
+        <p><a href="{{ url_for('ponude') }}">Pogledaj dostupne ponude</a> | <a href="{{ url_for('kupac') }}">Nazad na početnu</a></p>
     </main>
-
-    <footer>
-        <p>FoodSaver © 2026 | Manje bacanja, više uštede.</p>
-    </footer>
-
 </body>
 </html>

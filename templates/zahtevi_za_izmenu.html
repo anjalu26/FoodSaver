@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zahtevi za izmenu | FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span></a>
+        <a href="{{ url_for('odjava') }}" class="logout">Odjava</a>
+    </nav>
+
+    <main class="dashboard">
+        <h1>Zahtevi za izmenu</h1>
+
+        {% with poruke = get_flashed_messages() %}
+            {% if poruke %}
+                {% for poruka in poruke %}
+                    <p class="flash-message">{{ poruka }}</p>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        {% if zahtevi %}
+            {% for zahtev, ponuda, objekat, potvrda in zahtevi %}
+                <section class="dashboard-card">
+                    <h2>Zahtev #{{ zahtev.sifra_zahteva_izmene }}</h2>
+                    <p><strong>Datum zahteva:</strong> {{ zahtev.datum_zahteva }}</p>
+                    <p><strong>Prodajni objekat:</strong> {{ objekat.naziv_objekta }}</p>
+                    <p><strong>Šifra ponude:</strong> {{ ponuda.sifra_ponude }}</p>
+                    <p><strong>Opis zahteva:</strong></p>
+                    <p>{{ zahtev.opis_izmene or 'Kupac nije uneo dodatni opis.' }}</p>
+
+                    {% if potvrda %}
+                        <p><strong>Odgovor:</strong> {{ potvrda.odgovor }}</p>
+                        <p><strong>Datum odgovora:</strong> {{ potvrda.datum_potvrde }}</p>
+                    {% else %}
+                        <form method="POST" action="{{ url_for('obradi_zahtev_izmene', sifra_zahteva_izmene=zahtev.sifra_zahteva_izmene) }}">
+                            <button type="submit" name="odgovor" value="Prihvaćen" class="card-button">Prihvati zahtev</button>
+                            <button type="submit" name="odgovor" value="Odbijen" class="card-button">Odbij zahtev</button>
+                        </form>
+                    {% endif %}
+                </section>
+            {% endfor %}
+        {% else %}
+            <p>Trenutno nemate zahteva za izmenu svojih ponuda.</p>
+        {% endif %}
+
+        <p><a href="{{ url_for('prodavac') }}">Nazad na kontrolnu tablu</a></p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rezervacija | FoodSaver</title>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova ponuda | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+          <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+    <nav class="navbar"><a href="{{ url_for('kupac') }}" class="logo">Food<span>Saver</span>🌿</a><a href="{{ url_for('odjava') }}" class="logout">Odjava</a></nav>
+    <main class="dashboard">
+        <h1>Rezervacija artikla</h1>
+        {% with poruke = get_flashed_messages() %}{% if poruke %}{% for poruka in poruke %}<p class="flash-message">{{ poruka }}</p>{% endfor %}{% endif %}{% endwith %}
+        <section class="dashboard-card">
+            <h2>{{ artikal.naziv_artikla }}</h2>
+            <p>Dostupno: {{ dostupno }} {{ stavka.kolicina and ' ' }} </p>
+            <p>Akcijska cena: {{ stavka.akcijska_cena if stavka.akcijska_cena is not none else stavka.redovna_cena }} RSD</p>
+            <form method="POST">
+                <label for="kolicina">Količina</label>
+                <input id="kolicina" name="kolicina" type="number" min="0.01" max="{{ dostupno }}" step="0.01" required>
+                <label for="rok_preuzimanja">Datum preuzimanja</label>
+                <input id="rok_preuzimanja" name="rok_preuzimanja" type="date" min="{{ date.today().isoformat() }}" max="{{ ponuda.rok_vazenja.isoformat() }}" required>
+                <button type="submit" class="card-button">Potvrdi rezervaciju</button>
+            </form>
+        </section>
+        <p><a href="{{ url_for('ponude') }}">Nazad na ponude</a></p>
+    </main>
+</body>
+</html>

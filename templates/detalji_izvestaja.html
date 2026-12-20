@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Detalji izveštaja | FoodSaver</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar">
+    <a href="/" class="logo">Food<span>Saver</span>🌿</a>
+    <a href="{{ url_for('odjava') }}" class="logout">Odjava</a>
+</nav>
+
+<main class="dashboard">
+    <section class="welcome">
+        <p class="eyebrow">FOODSAVER ANALITIKA</p>
+        <h1>Detalji izveštaja 🌷</h1>
+        <p>Pregled ostvarenih rezultata prodaje.</p>
+    </section>
+
+    <div class="ponuda">
+        <h2>Informacije o izveštaju</h2>
+        <p>Broj izveštaja: {{ izvestaj.sifra_izvestaja }}</p>
+        <p>Period od: {{ izvestaj.period_od.strftime('%d.%m.%Y.') }}</p>
+        <p>Period do: {{ izvestaj.period_do.strftime('%d.%m.%Y.') }}</p>
+        <p>Datum izveštaja: {{ izvestaj.datum_izvestaja.strftime('%d.%m.%Y.') }}</p>
+    </div>
+
+    <h2>Prodati artikli</h2>
+
+    {% set ukupna_kolicina = namespace(vrednost=0) %}
+    {% set ukupan_iznos = namespace(vrednost=0) %}
+
+    {% for stavka, artikal, jedinica in stavke %}
+        {% set ukupna_kolicina.vrednost = ukupna_kolicina.vrednost + stavka.prodata_kolicina %}
+        {% set ukupan_iznos.vrednost = ukupan_iznos.vrednost + stavka.ostvaren_iznos %}
+
+        <div class="ponuda">
+            <h2>{{ artikal.naziv_artikla }}</h2>
+            <p>Prodata količina: {{ stavka.prodata_kolicina }} {{ jedinica.naziv_jedinice }}</p>
+            <p>Ostvaren iznos: {{ "%.2f"|format(stavka.ostvaren_iznos) }} RSD</p>
+        </div>
+    {% else %}
+        <p>Nema evidentirane prodaje u izabranom periodu.</p>
+    {% endfor %}
+
+    <div class="ponuda">
+        <h2>Ukupni rezultati</h2>
+        <p>Ukupna prodata količina: {{ ukupna_kolicina.vrednost }}</p>
+        <p>Ukupan ostvaren iznos:
+            {{ "%.2f"|format(ukupan_iznos.vrednost) }} RSD</p>
+    </div>
+
+    <a href="{{ url_for('izvestaji_o_prodaji') }}" class="dugme">
+        Nazad na izveštaje
+    </a>
+</main>
+
+<footer>FoodSaver © 2026 | Manje bacanja, više uštede 🌿</footer>
+
+</body>
+</html>

@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Novi artikal | FoodSaver</title>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova ponuda | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+          <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <a href="/" class="logo">Food<span>Saver</span>🌿</a>
+        <a href="{{ url_for('prodavac') }}" class="logout">Nazad</a>
+    </nav>
+
+    <main>
+        <h1>Dodavanje artikla</h1>
+        <p>Unesite podatke o artiklu koji želite da ponudite.</p>
+
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <p class="flash-message">{{ poruka }}</p>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST">
+
+            <label for="naziv_artikla">Naziv artikla:</label>
+            <input
+                type="text"
+                id="naziv_artikla"
+                name="naziv_artikla"
+                required
+            >
+
+            <label for="opis_artikla">Opis artikla:</label>
+            <textarea
+                id="opis_artikla"
+                name="opis_artikla"
+                rows="4"
+            ></textarea>
+
+            <label for="sifra_jedinice">Jedinica mere:</label>
+            <select
+                id="sifra_jedinice"
+                name="sifra_jedinice"
+                required
+            >
+                <option value="">Izaberite jedinicu mere</option>
+
+                {% for jedinica in jedinice %}
+                    <option value="{{ jedinica.sifra_jedinice }}">
+                        {{ jedinica.naziv_jedinice }}
+                    </option>
+                {% endfor %}
+            </select>
+
+            <button type="submit" class="dugme">
+                Sačuvaj artikal
+            </button>
+
+        </form>
+    </main>
+
+</body>
+</html>

@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registracija | FoodSaver</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="{{ url_for('pocetna') }}" class="logo">
+            Food<span>Saver</span>🌿
+        </a>
+    </header>
+
+    <main class="auth-main registration-main">
+
+        <section class="auth-heading">
+            <div class="hero-label">🌱 POSTANITE DEO NAŠE ZAJEDNICE</div>
+            <h1>Pridružite se FoodSaver-u!</h1>
+            <p>Kreirajte nalog i zajedno sa nama čuvajte hranu i planetu.</p>
+        </section>
+
+        {% with poruke = get_flashed_messages() %}
+            {% for poruka in poruke %}
+                <div class="flash-message auth-flash">
+                    {{ poruka }}
+                </div>
+            {% endfor %}
+        {% endwith %}
+
+        <form method="POST" class="auth-form registration-form">
+
+            <h2>Kreiranje naloga</h2>
+
+            <label for="ime">Ime:</label>
+            <input type="text" id="ime" name="ime"
+                   placeholder="Unesite ime" required>
+
+            <label for="prezime">Prezime:</label>
+            <input type="text" id="prezime" name="prezime"
+                   placeholder="Unesite prezime" required>
+
+            <label for="email">Email adresa:</label>
+            <input type="email" id="email" name="email"
+                   placeholder="Unesite email adresu" required>
+
+            <label for="telefon">Telefon:</label>
+            <input type="text" id="telefon" name="telefon"
+                   placeholder="Unesite broj telefona">
+
+            <label for="lozinka">Lozinka:</label>
+            <input type="password" id="lozinka" name="lozinka"
+                   placeholder="Kreirajte lozinku" required>
+
+            <label for="uloga">Vrsta naloga:</label>
+            <select name="uloga" id="uloga" required>
+                <option value="kupac">Kupac</option>
+                <option value="prodavac">Prodavac</option>
+            </select>
+
+            <button type="submit" class="auth-button">
+                Registruj se
+            </button>
+
+            <p class="auth-switch">
+                Već imate nalog?
+                <a href="{{ url_for('prijava') }}">Prijavite se</a>
+            </p>
+
+        </form>
+
+    </main>
+
+    <footer class="main-footer">
+        <a href="{{ url_for('pocetna') }}" class="footer-logo">
+            Food<span>Saver</span> 🌿
+        </a>
+
+        <p class="footer-message">
+            Čuvamo hranu. Čuvamo planetu. Gradimo bolju budućnost.
+        </p>
+
+        <div class="footer-line"></div>
+
+        <p class="footer-copy">
+            © 2026 FoodSaver. Sva prava zadržana.
+        </p>
+    </footer>
+
+</body>
+</html>

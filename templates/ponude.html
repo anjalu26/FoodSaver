@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="sr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dostupne ponude | FoodSaver</title>
+      <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nova ponuda | FoodSaver</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='izgled.css') }}">
+          <link href="https://fonts.googleapis.com/css2?family=Lora:wght@500;600;700&family=Nunito:wght@400;500;600;700;800&family=Pacifico&display=swap" rel="stylesheet">
+</head>
+    <link rel="stylesheet" href="{{ url_for('static', filename='izgled.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <a href="{{ url_for('kupac') }}" class="logo">Food<span>Saver</span>🌿</a>
+        <a href="{{ url_for('odjava') }}" class="logout">Odjava</a>
+    </nav>
+    <main class="dashboard">
+        <h1>Dostupne ponude</h1>
+        {% with poruke = get_flashed_messages() %}
+            {% if poruke %}{% for poruka in poruke %}<p class="flash-message">{{ poruka }}</p>{% endfor %}{% endif %}
+        {% endwith %}
+        {% if stavke %}
+            <section class="dashboard-grid">
+            {% for stavka, ponuda, artikal, objekat, status, jedinica in stavke %}
+                <article class="dashboard-card ponuda">
+                    <h2>{{ artikal.naziv_artikla }}</h2>
+                    {% if artikal.opis_artikla %}<p>{{ artikal.opis_artikla }}</p>{% endif %}
+                    <p><strong>Prodajni objekat:</strong> {{ objekat.naziv_objekta }}</p>
+                    <p><strong>Mesto:</strong> {{ objekat.mesto }}</p>
+                    <p><strong>Dostupna količina:</strong> {{ stavka.kolicina }} {{ jedinica.naziv_jedinice }}</p>
+                    <p><strong>Redovna cena:</strong> {{ '%.2f'|format(stavka.redovna_cena) }} RSD</p>
+                    <p><strong>Akcijska cena:</strong> {{ '%.2f'|format(stavka.akcijska_cena) if stavka.akcijska_cena is not none else 'Nije određena' }}{% if stavka.akcijska_cena is not none %} RSD{% endif %}</p>
+                    <p><strong>Rok trajanja:</strong> {{ stavka.rok_trajanja or 'Nije naveden' }}</p>
+                    <p><strong>Važi do:</strong> {{ ponuda.rok_vazenja }}</p>
+                    <a class="card-button" href="{{ url_for('rezervisi', sifra_ponude=ponuda.sifra_ponude, sifra_artikla=artikal.sifra_artikla) }}">Rezerviši</a>
+                </article>
+            {% endfor %}
+            </section>
+        {% else %}
+            <p>Trenutno nema aktivnih i dostupnih ponuda.</p>
+        {% endif %}
+        <p><a href="{{ url_for('kupac') }}">Nazad na stranicu kupca</a></p>
+    </main>
+</body>
+</html>

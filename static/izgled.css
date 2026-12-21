@@ -1017,3 +1017,49 @@ footer:not(.main-footer) p {
         background-position: center;
     }
 }
+/* DUGMAD ZA PRELAZAK IZMEDJU PRIJAVE I REGISTRACIJE */
+
+.auth-switch {
+    text-align: center;
+    margin-top: 22px;
+}
+
+.auth-switch p {
+    margin-bottom: 10px;
+    color: var(--muted);
+}
+
+.auth-link-button,
+.back-button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 11px 22px;
+    border: 2px solid var(--olive);
+    border-radius: 25px;
+    background-color: var(--olive);
+    color: white;
+    text-decoration: none;
+    font-family: 'Nunito', sans-serif;
+    font-weight: 800;
+    transition: 0.3s ease;
+}
+
+.auth-link-button:hover,
+.back-button:hover {
+    background-color: #405635;
+    border-color: #405635;
+    transform: translateY(-2px);
+}
+
+.back-button {
+    margin-top: 15px;
+}
+.auth-link-button {
+    color: white !important;
+    font-size: 15px !important;
+    font-weight: 800 !important;
+    line-height: 1.5;
+    text-decoration: none !important;
+    min-width: 140px;
+}

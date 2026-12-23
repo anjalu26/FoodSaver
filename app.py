@@ -32,9 +32,6 @@ from models import (
 )
 
 
-# =================================
-# 1. PODESAVANJE APLIKACIJE
-# =================================
 
 app = Flask(__name__)
 
@@ -44,10 +41,6 @@ app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 db.init_app(app)
 
-
-# =================================
-# 2. ZASTITA RUTA
-# =================================
 
 def prijavljen(f):
     @wraps(f)
@@ -88,10 +81,6 @@ def zahtevaj_ulogu(uloga):
     return dekorator_rute
 
 
-# =================================
-# 3. POCETNA STRANICA
-# =================================
-
 @app.route("/")
 def pocetna():
     return render_template(
@@ -99,10 +88,6 @@ def pocetna():
         naslov="Food Saver 🍃"
     )
 
-
-# =================================
-# 4. KUPAC I PRODAVAC
-# =================================
 
 @app.route("/kupac")
 @zahtevaj_ulogu("kupac")
@@ -115,10 +100,6 @@ def kupac():
 def prodavac():
     return render_template("prodavac.html")
 
-
-# =================================
-# 5. REGISTRACIJA
-# =================================
 
 @app.route("/registracija", methods=["GET", "POST"])
 def registracija():
@@ -168,9 +149,6 @@ def registracija():
     return render_template("registracija.html")
 
 
-# =================================
-# 6. PRIJAVA
-# =================================
 
 @app.route("/prijava", methods=["GET", "POST"])
 def prijava():
@@ -193,9 +171,6 @@ def prijava():
     return render_template("prijava.html")
 
 
-# =================================
-# 7. ODJAVA
-# =================================
 
 @app.route("/odjava")
 def odjava():
@@ -207,9 +182,6 @@ def odjava():
     return redirect(url_for("pocetna"))
 
 
-# =================================
-# 8. PRIKAZ PONUDA
-# =================================
 
 @app.route("/ponude")
 @zahtevaj_ulogu("kupac")
@@ -239,9 +211,6 @@ def ponude():
     return render_template("ponude.html", stavke=stavke, date=date)
 
 
-# =================================
-# 9. DODAVANJE PRODAJNOG OBJEKTA
-# =================================
 
 @app.route("/novi-objekat", methods=["GET", "POST"])
 @zahtevaj_ulogu("prodavac")
@@ -272,9 +241,6 @@ def novi_objekat():
     return render_template("novi_objekat.html")
 
 
-# =================================
-# 10. DODAVANJE ARTIKLA
-# =================================
 
 @app.route("/novi-artikal", methods=["GET", "POST"])
 @zahtevaj_ulogu("prodavac")
@@ -319,16 +285,11 @@ def novi_artikal():
     )
 
 
-# =================================
-# 11. KREIRANJE PONUDE
-# =================================
-
-
 @app.route("/nova-ponuda", methods=["GET", "POST"])
 @zahtevaj_ulogu("prodavac")
 def nova_ponuda():
 
-    # Prikazujemo samo objekte prijavljenog prodavca
+    
     objekti = ProdajniObjekat.query.filter_by(
         sifra_korisnika=session["korisnik_id"]
     ).all()
@@ -399,7 +360,7 @@ def nova_ponuda():
                 flash("Redovna cena mora biti veća od akcijske cene.")
                 return redirect(url_for("nova_ponuda"))
 
-        # PROVERA DA LI OBJEKAT PRIPADA PRIJAVLJENOM PRODAVCU
+        
         objekat = ProdajniObjekat.query.filter_by(
             sifra_objekta=int(sifra_objekta),
             sifra_korisnika=session["korisnik_id"]
@@ -463,10 +424,6 @@ def nova_ponuda():
     )
 
 
-
-# =================================
-# 12. REZERVISANJE PONUDE
-# =================================
 
 @app.route(
     "/rezervisi/<int:sifra_ponude>/<int:sifra_artikla>",
@@ -624,11 +581,6 @@ def rezervisi(sifra_ponude, sifra_artikla):
         date=date
     )
 
-
-# =================================
-# 13. OTKAZIVANJE REZERVACIJE
-# =================================
-
 @app.route(
     "/otkazi-rezervaciju/<int:sifra_rezervacije>",
     methods=["POST"]
@@ -678,9 +630,6 @@ def otkazi_rezervaciju(sifra_rezervacije):
     return redirect(url_for("moje_rezervacije"))
 
 
-# =================================
-# 14. MOJE REZERVACIJE
-# =================================
 
 @app.route("/moje-rezervacije")
 @zahtevaj_ulogu("kupac")
@@ -738,10 +687,6 @@ def moje_rezervacije():
     )
 
 
-# =================================
-# 15. POTVRDA PREUZIMANJA
-# =================================
-
 @app.route("/potvrdi-preuzimanje/<int:sifra_rezervacije>",
     methods=["POST"])
 @zahtevaj_ulogu("kupac")
@@ -792,10 +737,6 @@ def potvrdi_preuzimanje(sifra_rezervacije):
     flash("Preuzimanje je uspešno evidentirano!")
     return redirect(url_for("moje_rezervacije"))
 
-
-# =================================
-# 16. EVIDENTIRANJE UPLATE
-# =================================
 
 @app.route("/uplata/<int:sifra_rezervacije>",
     methods=["GET", "POST"])
@@ -920,10 +861,6 @@ def evidentiraj_uplatu(sifra_rezervacije):
     )
 
 
-# =================================
-# 17. NALOZI ZA ISPLATU
-# =================================
-
 @app.route("/nalozi-za-isplatu", methods=["GET", "POST"])
 @zahtevaj_ulogu("prodavac")
 def nalozi_za_isplatu():
@@ -1000,9 +937,6 @@ def nalozi_za_isplatu():
     return render_template("nalozi_za_isplatu.html", objekti=objekti, nalozi=nalozi)
 
 
-# =================================
-# 18. POTVRDA ISPLATE
-# =================================
 
 @app.route("/potvrdi-isplatu/<int:sifra_naloga>", methods=["POST"])
 @zahtevaj_ulogu("prodavac")
@@ -1034,9 +968,6 @@ def potvrdi_isplatu(sifra_naloga):
     return redirect(url_for("nalozi_za_isplatu"))
 
 
-# =================================
-# 19. KREIRANJE IZVESTAJA O PRODAJI
-# =================================
 
 @app.route("/izvestaji-o-prodaji", methods=["GET", "POST"])
 @zahtevaj_ulogu("prodavac")
@@ -1183,10 +1114,6 @@ def izvestaji_o_prodaji():
     )
 
 
-# =================================
-# 20. DETALJI IZVESTAJA
-# =================================
-
 @app.route("/izvestaj/<int:sifra_izvestaja>")
 @zahtevaj_ulogu("prodavac")
 def detalji_izvestaja(sifra_izvestaja):
@@ -1230,17 +1157,12 @@ def detalji_izvestaja(sifra_izvestaja):
     )
 
 
-# =================================
-# 21. POCETNI PODACI I POKRETANJE
-# =================================
-
 if __name__ == "__main__":
 
     with app.app_context():
 
         db.create_all()
 
-        # Dodavanje novih kolona u postojecu bazu
         with db.engine.begin() as konekcija:
 
             kolone_korisnika = [
@@ -1268,14 +1190,14 @@ if __name__ == "__main__":
                     REFERENCES korisnici(sifra_korisnika)
                 """)
 
-        # Statusi rezervacija
+       
         for naziv in ["Kreirana", "Otkazana", "Preuzeta"]:
             if not StatusRezervacije.query.filter_by(
                 opis_statusa=naziv
             ).first():
                 db.session.add(StatusRezervacije(opis_statusa=naziv))
 
-        # Jedinice mere
+       
         for naziv in [
             "Kilogram", "Gram", "Litar",
             "Mililitar", "Komad", "Pakovanje"
@@ -1285,14 +1207,14 @@ if __name__ == "__main__":
             ).first():
                 db.session.add(JedinicaMere(naziv_jedinice=naziv))
 
-        # Statusi ponuda
+        
         for naziv in ["Aktivna", "Istekla", "Neaktivna"]:
             if not StatusPonude.query.filter_by(
                 opis_statusa=naziv
             ).first():
                 db.session.add(StatusPonude(opis_statusa=naziv))
 
-        # Nacini placanja
+    
         for naziv in [
             "Gotovina", "Platna kartica", "Prenos na račun"
         ]:
